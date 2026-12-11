@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>Hangman</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game-header">
+        <p class="eyebrow">A classic word game</p>
+        <h1>Hangman</h1>
+        <p class="intro">Guess the hidden word before the drawing is complete.</p>
+      </header>
+
+      <section class="game-board" aria-label="Hangman game">
+        <div class="drawing-panel">
+          <svg class="hangman" viewBox="0 0 220 250" role="img" aria-labelledby="drawing-title">
+            <title id="drawing-title">Hangman drawing showing 0 wrong guesses</title>
+            <path class="gallows" d="M25 230h170M65 230V25h100v25M65 65v25"></path>
+            <circle class="part" data-mistake="1" cx="165" cy="70" r="20"></circle>
+            <path class="part" data-mistake="2" d="M165 90v65"></path>
+            <path class="part" data-mistake="3" d="m165 105-30 25"></path>
+            <path class="part" data-mistake="4" d="m165 105 30 25"></path>
+            <path class="part" data-mistake="5" d="m165 155-28 38"></path>
+            <path class="part" data-mistake="6" d="m165 155 28 38"></path>
+          </svg>
+          <p class="mistakes-count"><span id="mistakes-count">0</span> / 6 mistakes</p>
+        </div>
+
+        <div class="play-panel">
+          <p class="label">Mystery word</p>
+          <div id="word" class="word" aria-label="Hidden word"></div>
+          <p id="message" class="message" role="status" aria-live="polite">Choose a letter to get started.</p>
+
+          <div class="keyboard" id="keyboard" aria-label="Choose a letter"></div>
+          <button class="new-game" id="new-game" type="button">New game</button>
+        </div>
+      </section>
+      <footer>Tip: you can also use your keyboard.</footer>
+    </main>
+  </body>
+</html>
